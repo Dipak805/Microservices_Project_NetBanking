@@ -1,0 +1,168 @@
+/* ═══════════════════════════════════════════════════
+   NexBank — Premium Cloud Banking Design System
+   ═══════════════════════════════════════════════════ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #0A1628;
+  --primary-light: #0D2B55;
+  --accent: #6C63FF;
+  --accent-glow: rgba(108,99,255,0.15);
+  --cyan: #00D2FF;
+  --gold: #F0C850;
+  --success: #10B981;
+  --success-bg: #ECFDF5;
+  --error: #EF4444;
+  --error-bg: #FEF2F2;
+  --warn: #F59E0B;
+  --warn-bg: #FFFBEB;
+  --surface: #FFFFFF;
+  --bg: #F0F2F5;
+  --border: #E2E8F0;
+  --text: #1E293B;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
+  --sidebar-w: 260px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+  --glass: rgba(255,255,255,0.75);
+  --glass-border: rgba(255,255,255,0.3);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Animations ─────────────────────────────── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+
+.fade-in { animation: fadeIn 0.4s ease-out; }
+.slide-in { animation: slideIn 0.3s ease-out; }
+
+/* ── Layout & Responsive Utility Classes ────── */
+.app-layout { display: flex; min-height: 100vh; overflow-x: hidden; }
+.sidebar-container { 
+  width: var(--sidebar-w); min-width: var(--sidebar-w); position: fixed; 
+  top: 0; left: 0; bottom: 0; z-index: 100;
+  background: linear-gradient(180deg, #0A1628 0%, #0F1F3D 50%, #0A1628 100%);
+  border-right: 1px solid rgba(255,255,255,0.05);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(0);
+}
+.sidebar-container.closed {
+  transform: translateX(-100%);
+}
+
+.main-content { 
+  margin-left: var(--sidebar-w); flex: 1; min-height: 100vh; background: var(--bg); 
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+  width: calc(100% - var(--sidebar-w)); 
+}
+.main-content.expanded {
+  margin-left: 0;
+  width: 100%;
+}
+.page-container { padding: 28px; padding-top: 64px; } /* extra top padding for menu btn */
+
+.grid-cols-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.grid-layout-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.grid-cols-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.grid-cols-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+.grid-profile { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start; }
+.header-flex { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
+
+.mobile-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 90;
+  backdrop-filter: blur(2px); transition: opacity 0.3s; opacity: 0; pointer-events: none;
+}
+.mobile-overlay.open {
+  opacity: 1; pointer-events: auto;
+}
+
+/* Global Menu Button */
+.menu-btn { 
+  display: flex; align-items: center; justify-content: center; position: fixed; 
+  top: 14px; right: 24px; z-index: 101; background: var(--primary); color: white; 
+  border: none; padding: 10px; border-radius: 8px; cursor: pointer; box-shadow: var(--shadow-md); 
+  transition: transform 0.2s, background 0.2s;
+}
+.menu-btn:hover { background: var(--primary-light); transform: scale(1.05); }
+.menu-btn:active { transform: scale(0.95); }
+
+/* ── Cards ──────────────────────────────────── */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: box-shadow 0.2s; }
+.card:hover { box-shadow: var(--shadow-md); }
+
+/* ── Buttons ────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 20px; border-radius: var(--radius-sm); font-weight: 600;
+  font-size: 13px; cursor: pointer; transition: all 0.2s; border: none; font-family: inherit;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #5B54E0; box-shadow: 0 4px 12px rgba(108,99,255,0.3); }
+.btn-dark { background: var(--primary); color: #fff; }
+.btn-dark:hover { background: var(--primary-light); }
+.btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text-secondary); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-danger { background: var(--error); color: #fff; }
+.btn-gold { background: linear-gradient(135deg, var(--gold), #E0B840); color: var(--primary); }
+.btn-success { background: var(--success); color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ── Inputs ─────────────────────────────────── */
+.input { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; font-family: inherit; color: var(--text); background: var(--surface); outline: none; transition: border-color 0.2s; }
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+.label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ── Badges & Alerts ────────────────────────── */
+.badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-error { background: var(--error-bg); color: var(--error); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); }
+.badge-info { background: #EFF6FF; color: #3B82F6; }
+.badge-purple { background: #F3E8FF; color: #7C3AED; }
+
+.alert { padding: 14px 18px; border-radius: var(--radius-sm); font-size: 13px; display: flex; align-items: center; margin-bottom: 20px; }
+.alert-success { background: var(--success-bg); border: 1px solid #A7F3D0; color: #065F46; }
+.alert-error { background: var(--error-bg); border: 1px solid #FECACA; color: #991B1B; }
+
+/* ── Table ──────────────────────────────────── */
+.table-responsive { overflow-x: auto; width: 100%; }
+.table { width: 100%; border-collapse: collapse; min-width: 600px; }
+.table th { padding: 12px 16px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid var(--border); background: #F8FAFC; }
+.table td { padding: 14px 16px; font-size: 13.5px; border-bottom: 1px solid #F1F5F9; }
+.table tr:hover td { background: #F8FAFC; }
+.table tr { cursor: pointer; }
+
+/* ── Code blocks & Avatar ───────────────────── */
+.code-block { background: var(--primary); border-radius: var(--radius-sm); padding: 16px; font-family: 'Fira Code', monospace; font-size: 12px; color: #A8D5BE; overflow-x: auto; line-height: 1.8; }
+.code-key { color: #7DD3FC; } .code-str { color: #FCD34D; } .code-num { color: #A78BFA; }
+
+.avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent), #8B5CF6); }
+
+/* ── Responsive Media Queries ───────────────── */
+@media (max-width: 1024px) {
+  /* Let auto-fit handle the grids */
+}
+
+@media (max-width: 768px) {
+  .header-flex { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .header-flex .btn { width: 100%; }
+
+  /* On mobile, overlay shows when sidebar is open */
+  .mobile-overlay { display: block; }
+  
+  /* The main content always takes 100% on mobile */
+  .main-content { margin-left: 0 !important; width: 100% !important; }
+}
